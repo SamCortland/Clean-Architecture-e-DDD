@@ -1,0 +1,25 @@
+@model IEnumerable<Application.DTOs.StudentViewModel>
+@{
+    ViewData["Title"] = "Lista de Alunos";
+}
+<h1>Alunos</h1>
+<p><a class="btn btn-primary" asp-action="Create">Novo Aluno</a></p>
+<table class="table table-striped">
+    <thead>
+        <tr><th>Nome</th><th>Email</th><th>Matrícula</th><th></th></tr>
+    </thead>
+    <tbody>
+@foreach(var s in Model) {
+    <tr>
+        <td>@s.FullName</td>
+        <td>@s.Email</td>
+        <td>@s.RegistrationNumber</td>
+        <td>
+            <a asp-action="Details" asp-route-id="@s.Id">Detalhes</a> |
+            <a asp-action="Edit" asp-route-id="@s.Id">Editar</a> |
+            <a asp-action="Delete" asp-route-id="@s.Id">Excluir</a>
+        </td>
+    </tr>
+}
+    </tbody>
+</table>
